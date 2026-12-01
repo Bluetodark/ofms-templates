@@ -2,6 +2,8 @@
 
 Shows the contract between worker and integration without any library:
 - settings arrive as JSON in OFMS_SETTINGS;
+- each secret from the manifest arrives as an environment variable with its own name
+  (here DEMO_TOKEN). Never print a secret: everything on stdout ends up in the logs;
 - output on stdout and stderr becomes the integration's log in the worker;
 - the worker stops the process with SIGTERM and gives it 10 seconds to finish.
 
@@ -28,7 +30,9 @@ def main() -> int:
     interval = settings.get("intervalSeconds", 10)
     signal.signal(signal.SIGTERM, stop)
 
+    token = os.environ.get("DEMO_TOKEN", "")
     print(f"hello-python started, greeting every {interval} s", flush=True)
+    print(f"DEMO_TOKEN is {'set' if token else 'missing'} ({len(token)} characters)", flush=True)
     count = 0
     while running:
         count += 1

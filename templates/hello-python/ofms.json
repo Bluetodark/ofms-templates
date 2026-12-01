@@ -1,8 +1,8 @@
 {
   "apiVersion": "ofms/v1alpha1",
   "name": "hello-python",
-  "version": "0.1.0",
-  "description": "Example integration: logs a greeting at a fixed interval. Its queues are created by the worker; reading and writing messages follows with the Python SDK.",
+  "version": "0.2.0",
+  "description": "Example integration: logs a greeting at a fixed interval and shows that its secret DEMO_TOKEN arrived (never its value). Its queues are created by the worker; reading and writing messages follows with the Python SDK.",
   "runtime": {
     "type": "python",
     "version": "3.12",
@@ -37,7 +37,7 @@
     "required": ["greeting"],
     "additionalProperties": false
   },
-  "secrets": [],
+  "secrets": ["DEMO_TOKEN"],
   "queues": {
     "consumes": ["incoming"],
     "produces": ["outgoing"]
